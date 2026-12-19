@@ -76,15 +76,9 @@ def add_expense(expenses):
 def view_expenses(expenses):
     if not expenses:
         print("No expenses recorded yet.")
-
     else:
         for index, expense in enumerate(expenses, start=1):
-            print(f"\nExpense {index}")
-            print(f"Amount: ₹{expense['amount']}")
-            print(f"Category: {expense['category']}")
-            print(f"Description: {expense['description']}")
-            print(f"Date: {expense['date']}")
-
+            display_expense(expense, index)
 
 def calculate_total(expenses):
     if not expenses:
@@ -100,9 +94,19 @@ def filter_by_category(expenses):
     found = False
     for expense in expenses:
         if expense["category"] == user_category:
-            print(expense)
+            display_expense(expense)
             found=True
 
     if not found:
         print("No expenses found for this category.")
     
+
+def display_expense(expense, index=None):
+    if index is not None:
+        print(f"\nExpense {index}")
+
+    print(f"Amount: ₹{expense['amount']:.2f}")
+    print(f"Category: {expense['category']}")
+    print(f"Description: {expense['description']}")
+    print(f"Date: {expense['date']}")
+    print("-------------------------")
