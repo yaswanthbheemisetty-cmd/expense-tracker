@@ -16,3 +16,5 @@ Run the following command:
 python3 main.py
 
 This project is part of my Python software development learning journey.
+
+Currently developing a category filter feature.
