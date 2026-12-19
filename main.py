@@ -2,7 +2,8 @@ from expenses import (
     load_expenses,
     add_expense,
     view_expenses,
-    calculate_total
+    calculate_total,
+    filter_by_category
 )
 
 def main():
@@ -15,7 +16,8 @@ def main():
         1. Add Expense
         2. View Expenses
         3. View Total Spending
-        4. Exit
+        4.filter category
+        5. Exit
 
         Enter your choice: """)
 
@@ -29,6 +31,10 @@ def main():
             calculate_total(expenses)
 
         elif choice == "4":
+            filter_by_category(expenses)
+
+
+        elif choice == "5":
             print("Exiting Expense Tracker...")
             break
 

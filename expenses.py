@@ -1,4 +1,3 @@
-
 import csv
 from pathlib import Path
 from datetime import datetime
@@ -95,3 +94,15 @@ def calculate_total(expenses):
         total = sum(expense["amount"] for expense in expenses)
         print(f"Total Spending: ₹{total:.2f}")
 
+
+def filter_by_category(expenses):
+    user_category=input("enter the user categoty:").lower()
+    found = False
+    for expense in expenses:
+        if expense["category"] == user_category:
+            print(expense)
+            found=True
+
+    if not found:
+        print("No expenses found for this category.")
+    
