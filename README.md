@@ -14,3 +14,5 @@ A simple command-line expense tracker built using Python.
 Run the following command:
 
 python3 main.py
+
+This project is part of my Python software development learning journey.
